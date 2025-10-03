@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Видимое движение светил и время</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        :root {
+            --neon-blue: #0ff;
+            --neon-pink: #f0f;
+            --neon-green: #0f0;
+            --bg-color: #0a0a1a;
+            --text-color: #ffffff;
+            --card-bg: rgba(20, 20, 40, 0.7);
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            transition: background 0.3s ease;
+        }
+
+        .neon-text {
+            text-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue);
+            color: white;
+        }
+
+        .neon-border {
+            border: 2px solid var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .neon-button {
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .neon-button:hover {
+            background: rgba(255, 0, 255, 0.2);
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 20px rgba(0, 255, 255, 0.2);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--neon-green);
+            text-shadow: 0 0 5px var(--neon-green);
+        }
+
+        .problem-solution {
+            background: rgba(0, 255, 255, 0.1);
+            border-left: 4px solid var(--neon-blue);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .solution-step {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .solution-step:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--neon-blue);
+        }
+
+        .image-placeholder {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px dashed var(--neon-green);
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .image-caption {
+            font-style: italic;
+            text-align: center;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+
+        .formula-box {
+            background: rgba(0, 255, 0, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+
+        .highlight {
+            background: rgba(255, 255, 0, 0.2);
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.5rem;
+            }
+            .card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <div class="container mx-auto px-4">
+        <h1 class="text-4xl font-bold neon-text text-center mb-6">Видимое движение светил на различных географических широтах, местное, поясное и всемирное время</h1>
+        
+        <div class="card">
+            <h2 class="section-title">Ожидаемый результат</h2>
+            <ul class="list-disc pl-6 space-y-2">
+                <li>Объяснять различия в кульминациях светил на различных широтах;</li>
+                <li>Сопоставлять местное, поясное и всемирное время.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">1. Определение географической широты местности</h2>
+            
+            <div class="image-placeholder">
+    <p>Рис. 72. Географическая широта местности равна высоте Полярной звезды</p>
+    <img src="Рис 72.PNG" alt="Рис. 72. Географическая широта местности равна высоте Полярной звезды">
+</div>
+
+            <p>Рассмотрим рисунок 72. В точке O на поверхности Земли находится наблюдатель. Широта местности равна \(\varphi\), высота полюса мира \(h\). По построению они равны, как острые углы с взаимно перпендикулярными сторонами.</p>
+            
+            <div class="formula-box">
+                <p><strong>Высота полюса мира над горизонтом равна географической широте местности.</strong></p>
+                <p>\[ h = \varphi \]</p>
+            </div>
+            
+            <p>Вблизи полюса мира располагается Полярная звезда, следовательно, широту местности можно определить по её высоте.</p>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">2. Вращение небесной сферы на широте \(\varphi = 90°\)</h2>
+            
+           <div class="image-placeholder">
+    <p>Рис. 73. Видимое движение Солнца и звезд на Северном полюсе</p>
+    <img src="Рис 73.PNG" alt="Рис. 73. Видимое движение Солнца и звезд на Северном полюсе">
+</div>
+
+            
+            <p>Широта местности на Северном географическом полюсе \(\varphi = 90°\), следовательно, высота Полярной звезды также равна \(h = 90°\). В этом случае экваториальная система координат совмещается с горизонтальной (рис. 73). Относительно наблюдателя Полярная звезда находится в зените.</p>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">3. Вращение небесной сферы на широте \(\varphi = 0°\)</h2>
+            
+           <div class="image-placeholder">
+    <p>Рис. 74. Видимое движение на экваторе</p>
+    <img src="Рис 74.PNG" alt="Рис. 74. Видимое движение на экваторе">
+</div>
+
+            
+            <p>На экваторе широта местности \(\varphi = 0°\), следовательно, высота Полярной звезды \(h = 0°\), она расположена на линии горизонта. Экваториальная и горизонтальная система координат взаимно перпендикулярны (рис. 74).</p>
+            
+            <p>Суточные параллели звёзд перпендикулярны линии горизонта. Продолжительность дня равна продолжительности ночи независимо от времени года.</p>
+            
+            <p>Высота Солнца в дни летнего и зимнего солнцестояния минимальна и равна \(66°33′\). В дни весеннего и осеннего равноденствия Солнце в зените, высота Солнца \(h = 90°\).</p>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">4. Средние солнечные сутки</h2>
+            
+            <p>За продолжительность суток принят один полный оборот Земли вокруг своей оси. Если оборот совершен относительно Солнца, то сутки называют солнечными, если относительно звёзд, то — звёздными. Отсчёт времени мы проводим в солнечных сутках.</p>
+            
+            <p><strong>Солнечные сутки</strong> — это промежуток времени между двумя верхними или двумя нижними кульминациями центральной точки Солнца.</p>
+            
+            <div class="image-placeholder">
+                <p>Рис. 77. Верхняя и нижняя кульминации незаходящей звезды</p>
+                <p><em>Вставьте изображение рисунка 77 здесь</em></p>
+            </div>
+            
+            <p><strong>Кульминация</strong> — это явление прохождения светил через главный небесный меридиан (рис. 77). В течение года длительность суток колеблется из-за неравномерного движения Земли вокруг Солнца, поэтому введены средние солнечные сутки продолжительностью 24 часа.</p>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">5. Всемирное и местное время</h2>
+            
+            <p>Момент прохождения Солнца через главный небесный меридиан зависит от географической долготы местности.</p>
+            
+            <p>Начальный меридиан, от которого ведется отсчёт долготы на Земле, проходит через Гринвич, его географическая долгота равна нулю.</p>
+            
+            <p>Время гринвичского меридиана называют <strong>всемирным временем</strong>, обозначают \(T_0\).</p>
+            
+            <p><strong>Местное время</strong> — это время в один и тот же момент суток в точках, расположенных на одном меридиане.</p>
+            
+            <div class="formula-box">
+                <p><strong>Формула для местного времени:</strong></p>
+                <p>\[ T_\lambda = T_0 + \lambda \]</p>
+                <p>где \(\lambda\) — долгота местности (в единицах времени).</p>
+            </div>
+            
+            <div class="formula-box">
+                <p><strong>Преобразования:</strong></p>
+                <ul class="list-disc pl-6">
+                    <li>\(24 \text{ ч} = 360°\);</li>
+                    <li>\(1 \text{ ч} = 15°\);</li>
+                    <li>\(4 \text{ мин} = 1°\);</li>
+                    <li>\(1 \text{ мин} = 15′\);</li>
+                    <li>\(4 \text{ с} = 1′\);</li>
+                    <li>\(1 \text{ с} = 15″\).</li>
+                </ul>
+            </div>
+            
+            <div class="problem-solution">
+                <h3 class="text-xl font-semibold mb-2">Задача 1: Определите долготу местности, в которой время опережает всемирное на 4 часа.</h3>
+                
+                <div class="solution-step">
+                    Используем формулу местного времени: \(T_\lambda = T_0 + \lambda\)
+                </div>
+                
+                <div class="solution-step">
+                    По условию, местное время опережает всемирное на 4 часа, значит: \(\lambda = 4 \text{ ч}\)
+                </div>
+                
+                <div class="solution-step">
+                    Преобразуем часы в градусы, используя соотношение: \(1 \text{ ч} = 15°\)
+                </div>
+                
+                <div class="solution-step">
+                    \(\lambda = 4 \times 15° = 60°\)
+                </div>
+                
+                <div class="solution-step">
+                    Поскольку время опережает, долгота восточная.
+                </div>
+                
+                <p class="font-bold mt-3">Ответ: Долгота местности составляет 60° восточной долготы.</p>
+            </div>
+            
+            <div class="problem-solution">
+                <h3 class="text-xl font-semibold mb-2">Задача 2: На какой широте находится наблюдатель, если высота Бетельгейзе в верхней кульминации равна 43°24′?</h3>
+                
+                <div class="solution-step">
+                    Для решения этой задачи нужно знать склонение Бетельгейзе. Склонение Бетельгейзе \(\delta \approx +7°24′\).
+                </div>
+                
+                <div class="solution-step">
+                    Формула для высоты светила в верхней кульминации: \(h = 90° - \varphi + \delta\)
+                </div>
+                
+                <div class="solution-step">
+                    Подставляем известные значения: \(43°24′ = 90° - \varphi + 7°24′\)
+                </div>
+                
+                <div class="solution-step">
+                    Упрощаем: \(43°24′ = 97°24′ - \varphi\)
+                </div>
+                
+                <div class="solution-step">
+                    Находим \(\varphi\): \(\varphi = 97°24′ - 43°24′ = 54°\)
+                </div>
+                
+                <p class="font-bold mt-3">Ответ: Наблюдатель находится на широте 54° северной широты.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">6. Поясное время</h2>
+            
+            <p>Для практического использования местное время неудобно, так как в разных районах одного и того же населённого пункта оно различно. Было введено поясное время — Землю разделили на 24 пояса, каждый из которых простирается на 15° по долготе.</p>
+            
+            <p>Центральный меридиан делит пояс на две равные части по 7°30′. Пояс гринвичского меридиана считают нулевым. Через территорию Казахстана проходят 4-й и 5-й часовые пояса.</p>
+            
+            <div class="formula-box">
+                <p><strong>Формула для поясного времени:</strong></p>
+                <p>\[ T = T_0 + n \]</p>
+                <p>где \(n\) — номер пояса.</p>
+            </div>
+            
+            <p>Внутри каждого пояса используют время его центрального меридиана.</p>
+            
+            <p>Поясное время — это среднее солнечное время, определяемое для 24 основных географических меридианов, отстоящих на 15° по долготе.</p>
+            
+            <div class="problem-solution">
+                <h3 class="text-xl font-semibold mb-2">Задача 3: Определите часовой пояс местности с долготой \(\lambda = 90°\).</h3>
+                
+                <div class="solution-step">
+                    Часовые пояса делятся по 15° долготы.
+                </div>
+                
+                <div class="solution-step">
+                    Номер пояса определяется как целая часть от деления долготы на 15°: \(n = \frac{\lambda}{15°}\)
+                </div>
+                
+                <div class="solution-step">
+                    \(n = \frac{90°}{15°} = 6\)
+                </div>
+                
+                <div class="solution-step">
+                    Поскольку долгота 90° восточная (по умолчанию, если не указано иное), это 6-й часовой пояс.
+                </div>
+                
+                <p class="font-bold mt-3">Ответ: Местность с долготой 90° находится в 6-м часовом поясе.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Контрольные вопросы</h2>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">1. Как определить широту местности?</h3>
+                <p>Широту местности можно определить по высоте полюса мира над горизонтом, которая равна географической широте местности (\(h = \varphi\)). Поскольку Полярная звезда находится вблизи полюса мира, широту можно определить по её высоте над горизонтом.</p>
+            </div>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">2. Какое движение совершают звезды и Солнце относительно наблюдателя, находящегося на Северном полюсе? На экваторе?</h3>
+                <p><strong>На Северном полюсе:</strong> Звезды и Солнце движутся по кругам, параллельным горизонту. Полярная звезда находится в зените. Солнце в течение года описывает круги на разных высотах, что приводит к полярному дню и ночи.</p>
+                <p><strong>На экваторе:</strong> Звезды и Солнце восходят и заходят перпендикулярно линии горизонта. Все небесные тела проходят через зенит. День и ночь всегда равны по продолжительности.</p>
+            </div>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">3. Как движутся звезды и Солнце в средних широтах?</h3>
+                <p>В средних широтах звезды и Солнце движутся по наклонным суточным параллелям. Они восходят на востоке, достигают максимальной высоты при кульминации (на юге в Северном полушарии) и заходят на западе. Высота кульминации зависит от склонения светила и широты места наблюдения.</p>
+            </div>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">4. Как определить максимальную высоту подъёма звезды при известном её склонении?</h3>
+                <p>Максимальная высота подъёма звезды (в верхней кульминации) определяется по формуле: \(h_{\text{max}} = 90° - \varphi + \delta\), где \(\varphi\) — широта места наблюдения, \(\delta\) — склонение звезды. Если звезда незаходящая, то её минимальная высота (в нижней кульминации) будет \(h_{\text{min}} = \varphi - (90° - \delta)\).</p>
+            </div>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">5. Какие сутки называют солнечными?</h3>
+                <p>Солнечные сутки — это промежуток времени между двумя последовательными верхними (или нижними) кульминациями центральной точки Солнца. Это время, за которое Земля совершает полный оборот вокруг своей оси относительно Солнца.</p>
+            </div>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">6. Чем отличается поясное время от местного?</h3>
+                <p>Местное время — это время, зависящее от конкретной долготы места (различается даже в пределах одного города). Поясное время — это стандартизированное время, применяемое в пределах часового пояса (шириной 15° по долготе), где используется время центрального меридиана этого пояса. Поясное время удобно для практических целей, так как в пределах одного пояса все места имеют одно и то же время.</p>
+            </div>
+            
+            <div class="mb-4">
+                <h3 class="text-lg font-semibold">7. Какое время называют всемирным?</h3>
+                <p>Всемирное время (UTC) — это время, отсчитываемое по гринвичскому меридиану (нулевой меридиан, проходящий через обсерваторию в Гринвиче, Англия). Оно служит базовым стандартом для всех других временных зон и используется в научных, авиационных и морских целях.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 class="section-title">Важные замечания</h2>
+            
+            <p>Если географическая долгота местности 72°, то местное время в момент, когда всемирное время равно 14 ч, вычисляется по формуле:</p>
+            
+            <div class="formula-box">
+                \[ T_\lambda = T_0 + \lambda = 14 \text{ ч} + 4 \text{ ч } 48 \text{ мин} = 18 \text{ ч } 48 \text{ мин} \]
+            </div>
+            
+            <p>Местное время определяется суммой всемирного времени с долготой местности, выраженной в единицах времени.</p>
+        </div>
+
+        <div class="text-center mt-8">
+            <button class="neon-button" onclick="document.body.style.backgroundColor = '#0a0a1a'">Сбросить фон</button>
+            <button class="neon-button ml-2" onclick="document.body.style.backgroundColor = '#121225'">Темный фон</button>
+            <button class="neon-button ml-2" onclick="document.body.style.backgroundColor = '#050515'">Глубокий фиолетовый</button>
+        </div>
+    </div>
+
+    <script>
+        // Добавляем немного анимации для неон эффекта
+        document.addEventListener('DOMContentLoaded', function() {
+            const neonElements = document.querySelectorAll('.neon-text');
+            
+            neonElements.forEach(element => {
+                setInterval(() => {
+                    const colors = ['#0ff', '#f0f', '#0f0', '#ff0'];
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    element.style.textShadow = `0 0 5px ${randomColor}, 0 0 10px ${randomColor}`;
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
